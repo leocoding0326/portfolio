@@ -13,7 +13,7 @@ const links: LinkType[] = [
 
 export function NavLinks() {
     return (
-        <nav>
+        <nav className="hidden sm:block">
             <ul className="flex gap-6 font-mono text-sm">
                 {links.map((link) => 
                 (<li key={link.label}>
