@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import { Header } from "@/components/home/header/Header";
+import { Header } from "@/components/Header";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 const inter = Inter({
