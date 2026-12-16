@@ -8,7 +8,7 @@ export function HeroButtons() {
             See my work
             </Button>
             <Button variant='outline' size="lg" render={<Link href="/#work" />} nativeButton={false}>
-            See my work
+            Get Resume
             </Button>
         </div>
     )
