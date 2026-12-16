@@ -3,7 +3,7 @@ import { Button } from "../ui/button";
 
 export function HeroButtons() {
     return (
-        <div className="flex gap-2">
+        <div className="flex gap-3">
             <Button size="lg" render={<Link href="/#work" />} nativeButton={false}>
             See my work
             </Button>
