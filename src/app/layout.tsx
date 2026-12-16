@@ -32,14 +32,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
       suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col transition-colors delay-75">
+      <body className="layout-portfolio transition-colors duration-300">
          <ThemeProvider
             attribute="class"
             defaultTheme="light"
             enableSystem={false}
           >
         <Header/>
-        {children}
+        <main>{children}</main>
         </ThemeProvider>
       </body>
     </html>

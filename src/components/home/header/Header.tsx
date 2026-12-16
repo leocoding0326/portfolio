@@ -5,10 +5,12 @@ import { NavLinks } from "./NavLinks";
 
 export function Header() {
     return (
-        <header>
+        <header className="flex justify-between items-center py-7">
             <Logo/>
-            <NavLinks/>
-            <DarkSwitch/>
+            <div className="flex gap-4 items-center">
+                <NavLinks/>
+                <DarkSwitch/>
+            </div>
         </header>
     )
 }
