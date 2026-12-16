@@ -1,6 +1,6 @@
-import { DarkSwitch } from "./DarkSwitch";
-import { Logo } from "./Logo";
-import { NavLinks } from "./NavLinks";
+import { DarkSwitch } from "./home/header/DarkSwitch";
+import { Logo } from "./home/header/Logo";
+import { NavLinks } from "./home/header/NavLinks";
 
 
 export function Header() {
