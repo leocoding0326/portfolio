@@ -1,11 +1,12 @@
 import { Hero } from "@/components/Hero";
-import { CardImages } from "@/components/projects/CardImages";
+import { Projects } from "@/components/Projects";
+
 
 export default function Home() {
   return (
     <>
       <Hero/>
-      <CardImages/>
+      <Projects/>
     </>
   );
 }

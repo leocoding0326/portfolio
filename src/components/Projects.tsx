@@ -1,3 +1,4 @@
+import { FeatureCard } from "./projects/FeatureCard";
 import { Reveal } from "./Reveal";
 
 export function Projects() {
@@ -7,6 +8,7 @@ export function Projects() {
                 <div>
                     <h2>Built for real use.</h2>
                 </div>
+                <FeatureCard/>
             </Reveal>
         </section>
     )

@@ -4,33 +4,32 @@ import {
   Card,
   CardAction,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { CardImages } from "./CardImages";
+import Link from "next/link";
 
 export function FeatureCard() {
   return (
-    <Card className="relative mx-auto w-full max-w-sm pt-0">
-      <div className="absolute inset-0 z-30 aspect-video bg-black/35" />
-      <img
-        src="https://avatar.vercel.sh/shadcn1"
-        alt="Event cover"
-        className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale dark:brightness-40"
-      />
+    <Card className="overflow-hidden pt-0 max-w-4xl">
+      <CardImages />
       <CardHeader>
-        <CardAction>
-          <Badge variant="secondary">Featured</Badge>
-        </CardAction>
-        <CardTitle>Design systems meetup</CardTitle>
-        <CardDescription>
-          A practical talk on component APIs, accessibility, and shipping
-          faster.
+        <CardTitle className="text-xl tracking-tight flex items-center gap-2">Vornix Activate
+            <Badge variant="outline" className="font-mono text-primary">
+            <span className="size-2 rounded-full bg-primary" />
+            live in beta
+          </Badge>
+        </CardTitle>
+        <CardDescription className="text-sm text-muted-foreground">
+          Customers scan a code, sign up, pick a plan and turn on their own
+          fiber.
         </CardDescription>
+        <CardAction className="flex gap-2 my-auto">
+          <Button>Case study</Button>
+          <Button variant='outline' render={<Link href='https://self-installation-portal.vercel.app/?t=tg_P67-R'/>} nativeButton={false}>Live demo</Button>
+        </CardAction>
       </CardHeader>
-      <CardFooter>
-        <Button className="w-full">View Event</Button>
-      </CardFooter>
     </Card>
-  )
+  );
 }
