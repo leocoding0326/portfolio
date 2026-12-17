@@ -26,7 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={cn(
-        "h-full font-sans antialiased",
+        "h-full font-sans antialiased scroll-smooth",
         inter.variable,
         jetbrainsMono.variable
       )}
