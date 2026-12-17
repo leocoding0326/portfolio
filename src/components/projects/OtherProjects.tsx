@@ -1,10 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { MoveRight } from "lucide-react";
 
 type Project = {
   slug: string;
-  img: string;
   title: string;
   description: string;
   stack: string;
@@ -13,7 +11,6 @@ type Project = {
 const projects: Project[] = [
   {
     slug: "ont-dashboard",
-    img: "/dashboard.png",
     title: "ONT Dashboard",
     description:
       "Where staff manage locations, print QR labels and see new customers for Vornix Activate.",
@@ -21,7 +18,6 @@ const projects: Project[] = [
   },
   {
     slug: "home-server",
-    img: "/home-server.png",
     title: "Home server",
     description:
       "An old computer I rebuilt with Rocky Linux to run my own tools.",
@@ -36,29 +32,20 @@ export function OtherProjects() {
         <li key={project.slug}>
           <Link
             href={`/work/${project.slug}`}
-            className="group grid gap-5 py-8 sm:grid-cols-[160px_1fr_30px] sm:items-center sm:gap-6"
+            className="group grid grid-cols-[1fr_24px] items-center gap-6 py-7"
           >
-            <Image
-              src={project.img}
-              alt=""
-              width={640}
-              height={400}
-              className="aspect-16/10 w-full rounded-lg border object-cover object-top"
-            />
-            <div className="grid gap-2 lg:grid-cols-[180px_1fr_170px] lg:items-center lg:gap-6">
-              <h3 className="text-xl font-semibold tracking-tight group-hover:underline underline-offset-4 transition-all">
+            <div className="grid gap-2 lg:grid-cols-[200px_1fr_240px] lg:items-center lg:gap-8">
+              <h3 className="text-xl font-semibold tracking-tight underline-offset-4 group-hover:underline">
                 {project.title}
               </h3>
-              <p className="text-sm text-muted-foreground">
-                {project.description}
-              </p>
+              <p className="text-muted-foreground">{project.description}</p>
               <p className="font-mono text-xs text-muted-foreground">
                 {project.stack}
               </p>
             </div>
             <MoveRight
-              size={30}
-              className="hidden text-primary transition-transform group-hover:translate-x-1 sm:block"
+              size={24}
+              className="text-primary transition-transform group-hover:translate-x-1"
             />
           </Link>
         </li>
