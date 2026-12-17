@@ -6,30 +6,52 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  CardFooter
 } from "@/components/ui/card"
 import { CardImages } from "./CardImages";
 import Link from "next/link";
 
 export function FeatureCard() {
   return (
-    <Card className="overflow-hidden pt-0 max-w-4xl">
+    <Card className="overflow-hidden pt-0 shadow-md">
       <CardImages />
       <CardHeader>
-        <CardTitle className="text-xl tracking-tight flex items-center gap-2">Vornix Activate
-            <Badge variant="outline" className="font-mono text-primary">
-            <span className="size-2 rounded-full bg-primary" />
-            live in beta
-          </Badge>
+        <CardTitle className="flex flex-wrap items-center gap-3 text-xl tracking-tight">
+          Vornix Activate
         </CardTitle>
-        <CardDescription className="text-sm text-muted-foreground">
-          Customers scan a code, sign up, pick a plan and turn on their own
-          fiber.
+        <CardDescription className="max-w-5xl">
+          Turning on new fiber service used to take a technician visit. Now customers scan a code and do it themselves from their phone. I designed, built and deployed it, and it has run on real orders.
         </CardDescription>
-        <CardAction className="flex gap-2 my-auto">
-          <Button>Case study</Button>
-          <Button variant='outline' render={<Link href='https://self-installation-portal.vercel.app/?t=tg_P67-R'/>} nativeButton={false}>Live demo</Button>
+        <CardAction>
+            <Badge variant="outline" className="gap-2 font-mono text-primary">
+                <span className="size-2 rounded-full bg-primary" />
+                live in beta
+            </Badge>
         </CardAction>
       </CardHeader>
+      <CardFooter className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <p className="font-mono text-sm text-zinc-400">
+          Next.js • TypeScript • Redux • Prisma
+        </p>
+        <div className="flex gap-3">
+          <Button render={<Link href="/work/activate" />} nativeButton={false}>
+            Case study
+          </Button>
+          <Button
+            variant="outline"
+            nativeButton={false}
+            render={
+              <a
+                href="https://self-installation-portal.vercel.app/?t=tg_P67-R"
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            }
+          >
+            Live demo
+          </Button>
+        </div>
+      </CardFooter>
     </Card>
   );
 }

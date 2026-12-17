@@ -11,12 +11,13 @@ const images: ImageType[] = [
     {path: '/screenshot-1.png', alt: "Vornix activate start screen showing an address"},
     {path: '/screenshot-2.png', alt: "Vornix activate profile screen with a signup form"},
     {path: '/screenshot-3.png', alt: "Vornix activate pick your plan screen"},
-    {path: '/screenshot-4.png', alt: "Vornix activate creating an account screen"}
+    {path: '/screenshot-4.png', alt: "Vornix activate creating an account screen"},
+    {path: '/screenshot-5.png', alt: "Vornix activate last screen"}
 ]
 
 export function CardImages() {
     return (
-        <div className="flex gap-6 justify-around items-center bg-black/15 py-8">
+        <div className="flex gap-4 justify-around items-center bg-black/5 py-8">
             {images.map((img, index) => (
                 <Image
                 key={img.path}

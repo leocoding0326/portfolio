@@ -17,8 +17,8 @@ export function NavLinks() {
             <ul className="flex gap-6 font-mono text-sm">
                 {links.map((link) => 
                 (<li key={link.label}>
-                    <Link href={link.href} 
-                          className="hover:text-primary transition-colors text-muted-foreground">{link.label}</Link>
+                    <a href={link.href} 
+                          className="hover:text-primary transition-colors text-muted-foreground">{link.label}</a>
                 </li>))}
             </ul>
         </nav>
