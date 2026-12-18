@@ -11,7 +11,7 @@ export function Contact() {
       <Reveal>
         <div className="flex flex-col items-start gap-8 rounded-2xl border bg-card p-8 shadow-md md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 className="section-title p-0!">
+            <h2 className="font-semibold text-2xl">
               Let&apos;s work together.
             </h2>
             <p className="mt-3 max-w-md text-muted-foreground">
