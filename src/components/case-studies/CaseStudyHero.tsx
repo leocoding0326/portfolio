@@ -1,7 +1,6 @@
 import type { CaseStudy } from "@/lib/case-studies";
 import { StatusBadge } from "../StatusBadge";
 import { Button } from "../ui/button";
-import Link from "next/link";
 import { TagCard } from "./TagCard";
 
 type HeroProps = Pick<CaseStudy, 'status' | 'title' |  'tagline' | 'intro' | 'demoUrl' | 'tags'>
@@ -17,12 +16,13 @@ export function CaseStudyHero({status, title, tagline, intro, demoUrl, tags}:Her
             <p className="max-w-2xl text-lg text-muted-foreground sm:text-xl">
             {intro}
             </p>
+            {demoUrl &&
             <Button
                 size="lg"
-                className="self-start mb-8"
+                className="self-start"
                 nativeButton={false}
                 render={
-                    <Link
+                    <a
                     href={demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -30,8 +30,10 @@ export function CaseStudyHero({status, title, tagline, intro, demoUrl, tags}:Her
                 }
                 >
                 Try the live demo
-            </Button>
-            <TagCard tags={tags}/>
+            </Button>}
+            <div className="mt-8">
+                <TagCard tags={tags}/>
+            </div>
         </section>
     )
 }

@@ -9,7 +9,7 @@ export type CaseStudy = {
     title: string
     tagline: string
     intro: string
-    demoUrl: string
+    demoUrl?: string
     tags: Tag[]
 }
 
@@ -22,7 +22,7 @@ export const caseStudy: CaseStudy[] = [
     demoUrl:'https://self-installation-portal.vercel.app/?t=tg_P67-R',
     tags: [
     { label: "Role", text: "Solo: design, front end, back end" },
-    { label: "Timeline", text: "3 Months" },
+    { label: "Timeline", text: "Oct–Dec 2026" },
     { label: "Stack", text: "Next.js • TypeScript • Redux • Prisma" },
     { label: "Integrations", text: "Camvio" },
     ],
