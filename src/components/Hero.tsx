@@ -7,7 +7,7 @@ import { MacWindow } from "./hero/MacWindow";
 
 export function Hero() {
   return (
-    <section className="grid grid-cols-1 items-center gap-12 pt-8 lg:grid-cols-2 border-b pb-20">
+    <section className="grid grid-cols-1 items-center gap-12 pt-8 lg:grid-cols-2">
       <Reveal>
         <div className="flex flex-col items-start gap-8">
           <HeroBadge />

@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 const lines = [
   { command: "whoami", output: "Leo, full-stack developer" },
   { command: "cat stack.txt", output: "Next.js, TypeScript, Postgres" },
-  { command: "ls work/", output: "fdf-go    ont-dashboard\nmenu      home-server" },
+  { command: "ls work/", output: "fdf-go    ont-dashboard   menu    home-server" },
   { command: "cat location.txt", output: "Iowa, open to remote" },
 ];
 
@@ -37,7 +37,7 @@ export function MacContent() {
   }, [tick]);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {timeline.map((line) => {
         const letters = Math.max(0, tick - line.start);
         const started = tick >= line.start;
