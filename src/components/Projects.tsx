@@ -4,9 +4,9 @@ import { Reveal } from "./Reveal";
 
 export function Projects() {
   return (
-    <section className="py-18 border-b" id="work">
+    <section id="work">
       <Reveal>
-        <h2 className="pb-10 text-3xl font-semibold tracking-tighter sm:text-4xl">
+        <h2 className="section-title">
           Built for real use.
         </h2>
         <FeatureCard />

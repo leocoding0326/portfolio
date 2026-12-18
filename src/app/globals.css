@@ -60,7 +60,8 @@
 .dark {
   --background: #0b0d10;
   --foreground: #ededef;
-  --card: #15171c;
+  --card: #17191f;
+  --border: #2c3038;
   --card-foreground: #ededef;
   --popover: #15171c;
   --popover-foreground: #ededef;
@@ -73,7 +74,6 @@
   --accent: #1b1d25;
   --accent-foreground: #ededef;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: #25282f;
   --input: #25282f;
   --ring: #7dd3fc;
 }
@@ -100,4 +100,8 @@
   width: 100%;
   max-width: 1440px;
   padding-inline: 1.5rem;
+}
+
+@utility section-title {
+  @apply pb-10 text-3xl font-semibold tracking-tighter sm:text-4xl;
 }
