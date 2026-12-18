@@ -1,11 +1,11 @@
-import { Badge } from "../ui/badge";
+import { Badge } from "./ui/badge";
 
-export function HeroBadge() {
+export function StatusBadge({status}: {status:string}) {
 
     return (
         <Badge variant="outline" className="text-primary font-mono py-3 flex gap-2">
             <span className="size-2 rounded-full bg-primary" />
-            open to dev roles
+            {status}
         </Badge>
     )
 }
