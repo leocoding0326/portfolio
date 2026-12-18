@@ -8,7 +8,8 @@ type LinkType = {
 const links: LinkType[] = [
     {label:'./work', href:'/#work'},
     {label:'./skills', href:'/#skills'},
-    {label:'./contact', href:'/#contact'}
+    {label:'./contact', href:'/#contact'},
+    {label: './about', href:'/#about'}
 ]
 
 export function NavLinks() {

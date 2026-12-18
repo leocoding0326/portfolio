@@ -39,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             enableSystem={false}
           >
         <Header/>
-        <main className="md:space-y-40 space-y-20">{children}</main>
+        <main className="md:space-y-40 space-y-30">{children}</main>
         </ThemeProvider>
       </body>
     </html>
