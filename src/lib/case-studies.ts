@@ -1,8 +1,8 @@
 type CaseStudy = {
-    slung: string
+    slug: string
     status: string
 }
 
-const caseStudy: CaseStudy[] = [
-    {slung: 'activate', status: 'live in beta'}
+export const caseStudy: CaseStudy[] = [
+    {slug: 'activate', status: 'live in beta'}
 ]
