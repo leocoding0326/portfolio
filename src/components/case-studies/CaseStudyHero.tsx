@@ -1,0 +1,35 @@
+import type { CaseStudy } from "@/lib/case-studies";
+import { StatusBadge } from "../StatusBadge";
+import { Button } from "../ui/button";
+import Link from "next/link";
+
+type HeroProps = Pick<CaseStudy, 'status' | 'title' |  'tagline' | 'intro' | 'demoUrl'>
+
+export function CaseStudyHero({status, title, tagline, intro, demoUrl}:HeroProps) {
+    return (
+        <section className="flex flex-col gap-5">
+            <div className="flex items-center gap-2">
+                <StatusBadge status={status} variant='outline'/>
+                <p className="text-muted-foreground font-mono text-xs">Case study</p>
+            </div>
+            <h1 className="page-title max-w-4xl xl:text-6xl!">{title}: {tagline}</h1>
+            <p className="max-w-2xl text-lg text-muted-foreground sm:text-xl">
+            {intro}
+            </p>
+            <Button
+                size="lg"
+                className="self-start"
+                nativeButton={false}
+                render={
+                    <Link
+                    href={demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    />
+                }
+                >
+                Try the live demo
+            </Button>
+        </section>
+    )
+}
