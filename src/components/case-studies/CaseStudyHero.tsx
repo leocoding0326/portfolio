@@ -2,12 +2,13 @@ import type { CaseStudy } from "@/lib/case-studies";
 import { StatusBadge } from "../StatusBadge";
 import { Button } from "../ui/button";
 import Link from "next/link";
+import { TagCard } from "./TagCard";
 
-type HeroProps = Pick<CaseStudy, 'status' | 'title' |  'tagline' | 'intro' | 'demoUrl'>
+type HeroProps = Pick<CaseStudy, 'status' | 'title' |  'tagline' | 'intro' | 'demoUrl' | 'tags'>
 
-export function CaseStudyHero({status, title, tagline, intro, demoUrl}:HeroProps) {
+export function CaseStudyHero({status, title, tagline, intro, demoUrl, tags}:HeroProps) {
     return (
-        <section className="flex flex-col gap-5">
+        <section className="flex flex-col gap-5 pt-8">
             <div className="flex items-center gap-2">
                 <StatusBadge status={status} variant='outline'/>
                 <p className="text-muted-foreground font-mono text-xs">Case study</p>
@@ -18,7 +19,7 @@ export function CaseStudyHero({status, title, tagline, intro, demoUrl}:HeroProps
             </p>
             <Button
                 size="lg"
-                className="self-start"
+                className="self-start mb-8"
                 nativeButton={false}
                 render={
                     <Link
@@ -30,6 +31,7 @@ export function CaseStudyHero({status, title, tagline, intro, demoUrl}:HeroProps
                 >
                 Try the live demo
             </Button>
+            <TagCard tags={tags}/>
         </section>
     )
 }
