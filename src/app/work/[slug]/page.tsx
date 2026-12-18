@@ -10,7 +10,14 @@ export default async function CaseStudyPage({params}: PageProps<'/work/[slug]'>)
 
     return (
         <>
-           <StatusBadge status={study?.status} variant='outline'/>
+            <div className="flex flex-col gap-4">
+                <div className="flex items-center gap-2">
+                <StatusBadge status={study?.status} variant='outline'/>
+                <p className="text-muted-foreground font-mono text-xs">Case study</p>
+                </div>
+                <h1 className="page-title">{`${study.title}: ${study.resume}`}</h1>
+            </div>
+            
         </>
     )
 }

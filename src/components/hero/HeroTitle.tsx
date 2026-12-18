@@ -1,7 +1,7 @@
 export function HeroTitle() {
   return (
     <div>
-      <h1 className="text-4xl leading-[1.05] font-semibold tracking-tighter text-balance sm:text-5xl xl:text-[68px]">
+      <h1 className="page-title">
         I build software that gets people online.
       </h1>
       <p className="mt-8 max-w-xl text-lg text-muted-foreground lg:text-xl">
