@@ -1,3 +1,8 @@
+export type TextBlock = {
+    title: string
+    body: string[]
+}
+
 export type Tag = {
     label: string
     text: string
@@ -18,6 +23,7 @@ export type CaseStudy = {
     tags: Tag[]
     images: ImageType[]
     featured: boolean
+    problemSection: TextBlock
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -40,6 +46,13 @@ export const caseStudies: CaseStudy[] = [
         { path: "/screenshot-4.png", alt: "Vornix Activate creating an account screen" },
         { path: "/screenshot-5.png", alt: "Vornix Activate service is on screen" },
     ],
-    featured: true
+    featured: true,
+    problemSection: {
+        title: 'Every new customer cost a visit.',
+        body: [
+            "In apartment buildings, the fiber equipment is already in each unit. Still, every new customer needed a technician to turn it on: 30 to 60 minutes per visit, and about $200 each when contractors did it.",
+            "Customers also had to wait for an appointment, and some never followed through. I wanted anyone moving in to get online the same day, on their own."
+        ]
+    }
     }
 ]
