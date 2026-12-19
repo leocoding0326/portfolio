@@ -3,6 +3,11 @@ export type Tag = {
     text: string
 }
 
+export type ImageType = {
+  path: string;
+  alt: string;
+};
+
 export type CaseStudy = {
     slug: string
     status: string
@@ -11,9 +16,11 @@ export type CaseStudy = {
     intro: string
     demoUrl?: string
     tags: Tag[]
+    images: ImageType[]
+    featured: boolean
 }
 
-export const caseStudy: CaseStudy[] = [
+export const caseStudies: CaseStudy[] = [
     {slug: 'activate', 
     status: 'live in beta', 
     title: 'Vornix Activate', 
@@ -26,5 +33,13 @@ export const caseStudy: CaseStudy[] = [
     { label: "Stack", text: "Next.js • TypeScript • Redux • Prisma" },
     { label: "Integrations", text: "Camvio" },
     ],
+    images: [
+        { path: "/screenshot-1.png", alt: "Vornix Activate start screen showing an address" },
+        { path: "/screenshot-2.png", alt: "Vornix Activate profile screen with a sign-up form" },
+        { path: "/screenshot-3.png", alt: "Vornix Activate pick your plan screen" },
+        { path: "/screenshot-4.png", alt: "Vornix Activate creating an account screen" },
+        { path: "/screenshot-5.png", alt: "Vornix Activate service is on screen" },
+    ],
+    featured: true
     }
 ]
