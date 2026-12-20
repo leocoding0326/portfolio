@@ -13,6 +13,7 @@ export type Section = {
 export type ImageType = {
   path: string;
   alt: string;
+  desktop?: boolean
 };
 
 export type CaseStudy = {
@@ -157,5 +158,184 @@ export const caseStudies: CaseStudy[] = [
   ],
 },
     
-    }
+},
+
+/*Ont Dashboard Project--------------*/
+
+{
+  slug: "ont-dashboard",
+  status: "live",
+  title: "ONT Dashboard",
+  tagline: "staff set up every apartment in one place.",
+  intro:
+    "The admin side of Vornix Activate. Staff add each apartment, assign its equipment and print a QR label for it. When a customer scans that label, the portal already knows their address and their box, so they only enter their own details.",
+  tags: [
+    { label: "Role", text: "Solo: design, front end, back end" },
+    { label: "Timeline", text: "Nov–Dec 2026" },
+    { label: "Stack", text: "Next.js • Prisma • Postgres • shadcn/ui" },
+    { label: "Users", text: "Internet provider staff" },
+  ],
+  images: [
+    { path: "/ont-dashboard-overview.png", alt: "ONT Dashboard locations table", desktop: true },
+  ],
+  problem: {
+    title: "The setup lived in spreadsheets.",
+    body: [
+      "Which apartment had which equipment was tracked in Excel. For customers to activate on their own, every unit needed a code tied to its address and its box, and someone had to make and print those labels by hand.",
+    ],
+  },
+  howItWorks: {
+    title: "Set up once, scan forever.",
+    body: [
+      "Staff do the setup a single time per apartment. After that, the customer only needs the label on the box.",
+    ],
+    items: [
+      { label: "Add a location", text: "Staff add an apartment with its address and unit, and assign its equipment right away." },
+      { label: "Find the equipment", text: "The equipment search pulls from Camvio's inventory, so staff pick a real box instead of typing a serial." },
+      { label: "Print the labels", text: "Staff choose which units to print, and the dashboard makes QR labels at shipping-label size." },
+      { label: "Share the code", text: "Each location can also share its code as an image, a link or typed text, for customers who can't scan." },
+    ],
+  },
+  decisions: {
+    title: "What I chose, and why.",
+    items: [
+      {
+        tag: "data",
+        label: "Apartments and equipment, not customers",
+        text: "Storing customer details would make some screens easier, but it would also make me responsible for protecting them. The database only knows units and boxes, and Camvio keeps the rest.",
+      },
+      {
+        tag: "model",
+        label: "One location is one apartment",
+        text: "I could have stored buildings and floors, but codes and equipment belong to a single unit. Keeping a location as one apartment made the QR codes and the swaps simple.",
+      },
+      {
+        tag: "ui",
+        label: "shadcn instead of building from scratch",
+        text: "Tables, dialogs and forms came from shadcn, which I could change as needed. That let me spend my time on the workflow, not on rebuilding buttons.",
+      },
+    ],
+  },
+  challenges: {
+    title: "The hard parts.",
+    items: [
+      {
+        tag: "data",
+        label: "Buildings don't follow one pattern",
+        text: "Some complexes have buildings at different street addresses, others share one address with letters or numbers. I had to stop assuming one address per complex and let each unit carry its own.",
+      },
+      {
+        tag: "deploy",
+        label: "Changing the database on a live app",
+        text: "The customer app was already live while I added Prisma and the dashboard. I did all of it on a separate branch, so real activations never broke.",
+      },
+      {
+        tag: "camvio",
+        label: "Equipment that can't move",
+        text: "Moving a box to a new unit after a cancellation needs an endpoint Camvio doesn't have yet. For now, equipment stays with its location, and swapping is a manual step.",
+      },
+    ],
+  },
+  results: {
+    title: "What changed.",
+    items: [
+      { label: "[35]", text: "apartments set up" },
+      { label: "[40]", text: "QR labels printed" },
+      { label: "0", text: "spreadsheets to keep in sync" },
+    ],
+  },
+  next: {
+    title: "From a table to a building.",
+    body: [
+      "Next is a building view, where every unit is a tile colored by its status, so staff see a whole complex at a glance. After that, notifications when a new customer activates, and making the dashboard ready for more than one provider.",
+    ],
+  },
+},
+
+/* Home server project ---------------------------- */
+
+{
+  slug: "home-server",
+  status: "running",
+  title: "Home server",
+  tagline: "an old computer turned into my own small cloud.",
+  intro:
+    "I rebuilt an old desktop as a headless Rocky Linux server. It runs a full business app in Docker, and I manage it from anywhere over a private network, without paying for cloud hosting.",
+  tags: [
+    { label: "Role", text: "Setup and maintenance" },
+    { label: "Hardware", text: "Ryzen 5, 32 GB memory, 2 SSDs" },
+    { label: "Stack", text: "Rocky Linux • Docker • Tailscale" },
+    { label: "Running", text: "ERPNext, 9 containers" },
+  ],
+  images: [
+    { path: "/server-info.png", alt: "Terminal showing the home server's Docker containers", desktop: true },
+  ],
+  problem: {
+    title: "I needed somewhere real to practice.",
+    body: [
+      "The internet provider I work for runs Rocky Linux, and I wanted to learn it on something that wasn't a tutorial. I also needed a place to run my own business tools without paying for hosting, and to test things before they go live.",
+    ],
+  },
+  howItWorks: {
+    title: "One old computer, many jobs.",
+    body: [
+      "It has no screen and only accepts SSH keys, so I manage everything from my laptop.",
+    ],
+    items: [
+      { label: "Install Linux", text: "Rocky Linux 10, set up headless and managed over SSH with keys only." },
+      { label: "Private access", text: "Tailscale lets me reach it from anywhere without opening ports on my router." },
+      { label: "Run apps in Docker", text: "ERPNext runs with Docker Compose: the app, its workers, MariaDB and Redis, each in its own container." },
+      { label: "Keep data separate", text: "Everything I deploy lives on the second drive, so the system drive stays clean." },
+    ],
+  },
+  decisions: {
+    title: "What I chose, and why.",
+    items: [
+      {
+        tag: "access",
+        label: "Tailscale, not port forwarding",
+        text: "Opening ports on my home router would put the server on the internet. Tailscale gives me a private network instead, so only my own devices can reach it.",
+      },
+      {
+        tag: "security",
+        label: "SSH keys only",
+        text: "Password login is turned off. Only my laptop's key can get in, which stops anyone from guessing their way in.",
+      },
+      {
+        tag: "cost",
+        label: "Self-hosted, not paid hosting",
+        text: "ERPNext's hosted plans cost every month. Running it myself costs nothing beyond the hardware I already had, and I keep full control of the data.",
+      },
+    ],
+  },
+  challenges: {
+    title: "The hard parts.",
+    items: [
+      {
+        tag: "docker",
+        label: "My first multi-container app",
+        text: "ERPNext isn't one program. It's nine containers that need to start in the right order and talk to each other. Getting it running taught me how Docker Compose wires services together.",
+      },
+      {
+        tag: "network",
+        label: "Exposed on the whole network",
+        text: "I found the app listening on every network interface, not just my private one. I'm locking it down so it only answers over Tailscale.",
+      },
+    ],
+  },
+  results: {
+  title: "What it runs today.",
+  items: [
+    { label: "9", text: "containers running ERPNext" },
+    { label: "$0", text: "a month in hosting" },
+    { label: "0", text: "ports open to the internet" },
+  ],
+},
+  next: {
+    title: "Backups, then more services.",
+    body: [
+      "Next is nightly backups of my databases to the second drive and to the cloud, so nothing depends on one machine. After that, the marketing site for my company, and Postgres for testing my own apps.",
+    ],
+  },
+},
 ]

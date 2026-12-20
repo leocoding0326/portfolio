@@ -8,6 +8,7 @@ type LinkType = {
 const links: LinkType[] = [
     {label:'./work', href:'/#work'},
     {label:'./skills', href:'/#skills'},
+    {label: './case-studies', href:'/work'},
     {label:'./contact', href:'/#contact'},
     {label: './about', href:'/#about'}
 ]
