@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { CaseSection } from "@/components/case-studies/CaseSection";
 import { Problem } from "@/components/case-studies/Problem";
 import { HowItWorks } from "@/components/case-studies/HowItWorks";
+import { Decisions } from "@/components/case-studies/Decisions";
 
 export default async function CaseStudyPage({params}: PageProps<'/work/[slug]'>){
     const {slug} = await params;
@@ -16,9 +17,9 @@ export default async function CaseStudyPage({params}: PageProps<'/work/[slug]'>)
             <CaseStudyHero {...study}/>
             <CardImages images={study.images}/>
             <div>
-            {study.problemSection && (
+            {study.problem && (
             <CaseSection number='01' label="The problem">
-                <Problem {...study.problemSection} />
+                <Problem {...study.problem} />
             </CaseSection>
             )}
             {study.howItWorks && (
@@ -26,6 +27,9 @@ export default async function CaseStudyPage({params}: PageProps<'/work/[slug]'>)
                 <HowItWorks {...study.howItWorks}/>
             </CaseSection>
             )}
+            <CaseSection number="03" label="Key Decisions">
+                <Decisions/>
+            </CaseSection>
             </div>
         </>
     )

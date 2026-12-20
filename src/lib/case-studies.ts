@@ -1,42 +1,34 @@
-export type TextBlock = {
-    title: string
-    body: string[]
-}
+export type Item = {
+  label: string;
+  text: string;
+  tag?: string;
+};
 
-export type Tag = {
-    label: string
-    text: string
-}
+export type Section = {
+  title: string;
+  body?: string[];
+  items?: Item[];
+};
 
 export type ImageType = {
   path: string;
   alt: string;
 };
 
-export type Steps = {
-    label: string
-    text: string
-}
-
-export type HowItWorksData = {
-    title: string
-    paragraph: string
-    steps: Steps[]
-}
-
 export type CaseStudy = {
-    slug: string
-    status: string
-    title: string
-    tagline: string
-    intro: string
-    demoUrl?: string
-    tags: Tag[]
-    images: ImageType[]
-    featured: boolean
-    problemSection: TextBlock
-    howItWorks?: HowItWorksData
-}
+  slug: string;
+  status: string;
+  title: string;
+  tagline: string;
+  intro: string;
+  featured?: boolean;
+  demoUrl?: string;
+  tags: Item[];
+  images: ImageType[];
+  problem?: Section;
+  howItWorks?: Section;
+  decisions?: Section;
+};
 
 export const caseStudies: CaseStudy[] = [
     {slug: 'activate', 
@@ -59,7 +51,7 @@ export const caseStudies: CaseStudy[] = [
         { path: "/screenshot-5.png", alt: "Vornix Activate service is on screen" },
     ],
     featured: true,
-    problemSection: {
+    problem: {
         title: 'Every new customer cost a visit.',
         body: [
             "In apartment buildings, the fiber equipment is already in each unit. Still, every new customer needed a technician to turn it on: 30 to 60 minutes per visit, and about $200 each when contractors did it.",
@@ -68,8 +60,8 @@ export const caseStudies: CaseStudy[] = [
     },
     howItWorks: {
         title: "One code, four steps",
-        paragraph: "Everything happens from the customer's phone, but the phone never talks to Camvio directly. My Next.js server sits in the middle: it keeps the API keys, checks every step, and only sends the order once everything is complete.",
-        steps: [
+        body: ["Everything happens from the customer's phone, but the phone never talks to Camvio directly. My Next.js server sits in the middle: it keeps the API keys, checks every step, and only sends the order once everything is complete."],
+        items: [
         { label: "Scan the code", text: "The code on the box tells the server which apartment and equipment this is." },
         { label: "Confirm details", text: "Forms check every field as the customer types, then again on the server." },
         { label: "Create the order", text: "One call creates the account and service order in Camvio." },
