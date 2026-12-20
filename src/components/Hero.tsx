@@ -1,5 +1,5 @@
 import { Reveal } from "./Reveal";
-import { HeroBadge } from "./hero/HeroBadge";
+import { StatusBadge } from "./StatusBadge";
 import { HeroButtons } from "./hero/HeroButtons";
 import { HeroTitle } from "./hero/HeroTitle";
 import { MacContent } from "./hero/MacContent";
@@ -10,7 +10,7 @@ export function Hero() {
     <section className="grid grid-cols-1 items-center gap-12 pt-8 lg:grid-cols-2">
       <Reveal>
         <div className="flex flex-col items-start gap-8">
-          <HeroBadge />
+          <StatusBadge status="open to dev roles" variant="outline"/>
           <HeroTitle />
           <HeroButtons />
         </div>

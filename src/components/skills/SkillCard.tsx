@@ -15,7 +15,7 @@ export function SkillCard({name, description, usedIn}: Skill ) {
         <p className="font-mono text-xs text-muted-foreground">used in</p>
         <div className="mt-3 flex flex-1 flex-col justify-start gap-3">
           {usedIn.map((item) =>(
-            <Link key={item.title} href={item.slug} className="group flex items-center justify-between font-medium text-lg">
+            <Link key={item.title} href={`/work/${item.slug}`} className="group flex items-center justify-between font-medium text-lg">
             {item.title}
             <MoveRight size={25} className="text-primary transition-transform group-hover:translate-x-1.5" />
           </Link>

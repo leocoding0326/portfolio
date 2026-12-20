@@ -105,3 +105,11 @@
 @utility section-title {
   @apply pb-10 text-3xl font-semibold tracking-tighter sm:text-4xl;
 }
+
+@utility page-title {
+  @apply text-4xl leading-[1.05] font-semibold tracking-tighter text-balance sm:text-5xl xl:text-[68px];
+}
+
+@utility case-text {
+  @apply text-lg text-muted-foreground space-y-4 max-w-4xl
+}
