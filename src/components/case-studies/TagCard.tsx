@@ -1,6 +1,6 @@
-import type {Tag} from '@/lib/case-studies'
+import type {Item} from '@/lib/case-studies'
 
-export function TagCard({tags}: {tags: Tag[]}) {
+export function TagCard({tags}: {tags: Item[]}) {
     return (
         <section className='grid lg:grid-cols-4 gap-4 md:grid-cols-2'>
             {tags.map((tag)=> (
