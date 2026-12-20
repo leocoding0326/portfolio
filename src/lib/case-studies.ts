@@ -29,6 +29,7 @@ export type CaseStudy = {
   howItWorks?: Section;
   decisions?: Section;
   challenges?: Section;
+  results?: Section;
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -133,6 +134,17 @@ export const caseStudies: CaseStudy[] = [
         label: "Talking to the equipment",
         text: "The equipment maker's API rejected device calls even from the provider's own network. I'm setting up a fixed-IP proxy so customers can change their Wi-Fi name and password right after activating.",
       },
+    ],
+  },
+    results: {
+    title: "What changed.",
+    body: [
+      "Early numbers from the beta, in buildings that are already wired.",
+    ],
+    items: [
+      { label: "[12]", text: "self-activations so far" },
+      { label: "[8 min]", text: "average time to activate" },
+      { label: "[$2,400]", text: "in technician visits avoided" },
     ],
   },
     
