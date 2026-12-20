@@ -13,6 +13,17 @@ export type ImageType = {
   alt: string;
 };
 
+export type Steps = {
+    label: string
+    text: string
+}
+
+export type HowItWorksData = {
+    title: string
+    paragraph: string
+    steps: Steps[]
+}
+
 export type CaseStudy = {
     slug: string
     status: string
@@ -24,6 +35,7 @@ export type CaseStudy = {
     images: ImageType[]
     featured: boolean
     problemSection: TextBlock
+    howItWorks?: HowItWorksData
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -53,6 +65,17 @@ export const caseStudies: CaseStudy[] = [
             "In apartment buildings, the fiber equipment is already in each unit. Still, every new customer needed a technician to turn it on: 30 to 60 minutes per visit, and about $200 each when contractors did it.",
             "Customers also had to wait for an appointment, and some never followed through. I wanted anyone moving in to get online the same day, on their own."
         ]
+    },
+    howItWorks: {
+        title: "One code, four steps",
+        paragraph: "Everything happens from the customer's phone, but the phone never talks to Camvio directly. My Next.js server sits in the middle: it keeps the API keys, checks every step, and only sends the order once everything is complete.",
+        steps: [
+        { label: "Scan the code", text: "The code on the box tells the server which apartment and equipment this is." },
+        { label: "Confirm details", text: "Forms check every field as the customer types, then again on the server." },
+        { label: "Create the order", text: "One call creates the account and service order in Camvio." },
+        { label: "Turn it on", text: "The server activates the equipment, and the customer confirms the light is on." },
+        ]
     }
+    
     }
 ]

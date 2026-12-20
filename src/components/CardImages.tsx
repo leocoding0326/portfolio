@@ -14,9 +14,9 @@ export function CardImages({images}: {images: ImageType[]}) {
           width={1320}
           height={2868}
           className={cn(
-            "aspect-393/852 w-40 rounded-3xl border object-cover object-top shadow-xl",
-            index > 0 && "hidden lg:block"
-          )}
+          "aspect-393/852 w-56 rounded-3xl border object-cover object-top shadow-xl sm:w-64 lg:w-44 xl:w-48",
+          index > 0 && "hidden lg:block"
+        )}
         />
       ))}
     </div>

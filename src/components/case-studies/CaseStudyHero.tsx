@@ -7,7 +7,7 @@ type HeroProps = Pick<CaseStudy, 'status' | 'title' |  'tagline' | 'intro' | 'de
 
 export function CaseStudyHero({status, title, tagline, intro, demoUrl, tags}:HeroProps) {
     return (
-        <section className="flex flex-col gap-5 pt-8">
+        <section className="flex flex-col gap-8 pt-8">
             <div className="flex items-center gap-2">
                 <StatusBadge status={status} variant='outline'/>
                 <p className="text-muted-foreground font-mono text-xs">Case study</p>
