@@ -27,9 +27,11 @@ export default async function CaseStudyPage({params}: PageProps<'/work/[slug]'>)
                 <HowItWorks {...study.howItWorks}/>
             </CaseSection>
             )}
+            {study.decisions && (
             <CaseSection number="03" label="Key Decisions">
-                <Decisions/>
+                <Decisions {...study.decisions}/>
             </CaseSection>
+            )}
             </div>
         </>
     )

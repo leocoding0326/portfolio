@@ -67,7 +67,35 @@ export const caseStudies: CaseStudy[] = [
         { label: "Create the order", text: "One call creates the account and service order in Camvio." },
         { label: "Turn it on", text: "The server activates the equipment, and the customer confirms the light is on." },
         ]
-    }
+    },
+    decisions: {
+    title: "What I chose, and why.",
+    body: [
+      "Each choice traded something off. Here's what I picked and what I gave up.",
+    ],
+    items: [
+      {
+        tag: "security",
+        label: "A server in the middle, not direct API calls",
+        text: "Calling Camvio from the browser would have been faster to build, but it would expose the API keys. Every call goes through my Next.js routes instead, which hold the keys and check the data first.",
+      },
+      {
+        tag: "state",
+        label: "An encrypted cookie, not local storage",
+        text: "The order IDs could have lived in the browser's storage, but then anyone could read or change them. I used an encrypted, httpOnly session cookie, so only my server can see them.",
+      },
+      {
+        tag: "privacy",
+        label: "Camvio keeps the customer data, not me",
+        text: "Copying names and emails into my own database would make some features easier, but it also makes me responsible for protecting them. I only store codes, locations and equipment, and look the rest up in Camvio when I need it.",
+      },
+      {
+        tag: "reliability",
+        label: "Save at the end, not step by step",
+        text: "Sending each step to Camvio as the customer goes would leave half-finished accounts when people quit. I check every step with Zod and only create the account once everything is complete.",
+      },
+    ],
+  },
     
     }
 ]
