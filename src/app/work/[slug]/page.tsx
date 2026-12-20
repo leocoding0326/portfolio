@@ -8,10 +8,14 @@ import { HowItWorks } from "@/components/case-studies/HowItWorks";
 import { Decisions } from "@/components/case-studies/Decisions";
 import { Challenges } from "@/components/case-studies/Challenges";
 import { Results } from "@/components/case-studies/Results";
+import { Next } from "@/components/case-studies/Next";
+import { NextCaseStudy } from "@/components/case-studies/NextCaseStudy";
 
 export default async function CaseStudyPage({params}: PageProps<'/work/[slug]'>){
     const {slug} = await params;
     const study = caseStudies.find((s)=> s.slug === slug);
+    const index = caseStudies.findIndex((s) => s.slug === slug);
+    const nextStudy = caseStudies[(index + 1) % caseStudies.length];
     if(!study) notFound();
 
     return (
@@ -44,6 +48,12 @@ export default async function CaseStudyPage({params}: PageProps<'/work/[slug]'>)
                 <Results {...study.results}/>
             </CaseSection>
             )}
+            {study.next && (
+            <CaseSection number="06" label="What's next">
+                <Next {...study.next}/>
+            </CaseSection>
+            )}
+            {caseStudies.length > 1 && <NextCaseStudy {...nextStudy} />}
             </div>
         </>
     )

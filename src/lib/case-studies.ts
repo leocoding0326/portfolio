@@ -30,6 +30,7 @@ export type CaseStudy = {
   decisions?: Section;
   challenges?: Section;
   results?: Section;
+  next?: Section;
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -147,6 +148,14 @@ export const caseStudies: CaseStudy[] = [
       { label: "[$2,400]", text: "in technician visits avoided" },
     ],
   },
+    next: {
+  title: "From one provider to many.",
+  body: [
+    "Several internet providers have asked about Activate, so I'm forming my own company, Vornix, to offer it to them. Next up is making setup easy for each new provider, adding integrations with more billing and equipment systems, and letting customers set their own Wi-Fi name and password after they activate.",
+    "Before any of that, I'm adding automated tests around every order step and better error logging, so a problem shows up for me before it does for a customer.",
+    "The biggest lesson so far: real APIs are messy. Plan for retries, partial failures and contracts that change without warning.",
+  ],
+},
     
     }
 ]
