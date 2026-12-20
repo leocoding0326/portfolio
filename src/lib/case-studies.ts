@@ -28,6 +28,7 @@ export type CaseStudy = {
   problem?: Section;
   howItWorks?: Section;
   decisions?: Section;
+  challenges?: Section;
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -93,6 +94,44 @@ export const caseStudies: CaseStudy[] = [
         tag: "reliability",
         label: "Save at the end, not step by step",
         text: "Sending each step to Camvio as the customer goes would leave half-finished accounts when people quit. I check every step with Zod and only create the account once everything is complete.",
+      },
+    ],
+  },
+  challenges: {
+  title: "The hard parts.",
+  body: [
+    "Most of the work wasn't the screens. It was dealing with systems I didn't control.",
+  ],
+  items: [
+      {
+        tag: "api",
+        label: "The API changed under me",
+        text: "Midway through, Camvio replaced every endpoint the app used, with no notice. I logged real responses to see the new shapes, typed them with Zod, and rebuilt the address flow. It ended up simpler: one call now creates the account and the order.",
+      },
+      {
+        tag: "workflow",
+        label: "Only one task at a time",
+        text: "Camvio's order workflow only shows the next open task, never the whole list. I built server routes that find the open task, complete it, and repeat in the right order until the service is on.",
+      },
+      {
+        tag: "ux",
+        label: "Customers stuck halfway",
+        text: "Scanning the code again after signing up started a new session and lost the order. Now the session remembers the order, and the app sends the customer back to the step Camvio says is still open.",
+      },
+      {
+        tag: "state",
+        label: "A refresh wiped the sign-up",
+        text: "I wanted progress to survive a refresh without saving personal details in my database. I persisted the draft in the browser, then fixed the hydration errors that came from the server and browser seeing different data.",
+      },
+      {
+        tag: "dashboard",
+        label: "Replacing the spreadsheets",
+        text: "Staff tracked units and equipment in Excel. I built a dashboard with Prisma and Postgres to add locations, assign equipment and print QR labels, then reworked the database so it can serve more than one provider.",
+      },
+      {
+        tag: "in progress",
+        label: "Talking to the equipment",
+        text: "The equipment maker's API rejected device calls even from the provider's own network. I'm setting up a fixed-IP proxy so customers can change their Wi-Fi name and password right after activating.",
       },
     ],
   },

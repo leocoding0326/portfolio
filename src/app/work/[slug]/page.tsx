@@ -6,6 +6,7 @@ import { CaseSection } from "@/components/case-studies/CaseSection";
 import { Problem } from "@/components/case-studies/Problem";
 import { HowItWorks } from "@/components/case-studies/HowItWorks";
 import { Decisions } from "@/components/case-studies/Decisions";
+import { Challenges } from "@/components/case-studies/Challenges";
 
 export default async function CaseStudyPage({params}: PageProps<'/work/[slug]'>){
     const {slug} = await params;
@@ -30,6 +31,11 @@ export default async function CaseStudyPage({params}: PageProps<'/work/[slug]'>)
             {study.decisions && (
             <CaseSection number="03" label="Key Decisions">
                 <Decisions {...study.decisions}/>
+            </CaseSection>
+            )}
+            {study.challenges && (
+            <CaseSection number="04" label='Challenges'>
+                <Challenges {...study.challenges}/>
             </CaseSection>
             )}
             </div>
