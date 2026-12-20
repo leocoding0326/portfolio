@@ -1,8 +1,3 @@
-type Tag = {
-    label: string
-    text: string
-}
-
 const tags = [
     {label: 'based in', text: 'Iowa, open to remote'},
     {label: 'building', text: 'Vornix Active'},

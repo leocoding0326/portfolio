@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 type LinkType = {
     label: string,
     href: string
@@ -19,6 +17,7 @@ export function NavLinks() {
             <ul className="flex gap-6 font-mono text-sm">
                 {links.map((link) => 
                 (<li key={link.label}>
+                    {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- plain <a> so /#hash re-scrolls every click */}
                     <a href={link.href} 
                           className="hover:text-primary transition-colors text-muted-foreground">{link.label}</a>
                 </li>))}
