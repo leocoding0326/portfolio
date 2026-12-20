@@ -11,6 +11,12 @@ import { Results } from "@/components/case-studies/Results";
 import { Next } from "@/components/case-studies/Next";
 import { NextCaseStudy } from "@/components/case-studies/NextCaseStudy";
 
+export function generateStaticParams() {
+    return caseStudies.map((s) => ({ slug: s.slug }));
+}
+
+export const dynamicParams = false;
+
 export default async function CaseStudyPage({params}: PageProps<'/work/[slug]'>){
     const {slug} = await params;
     const study = caseStudies.find((s)=> s.slug === slug);
