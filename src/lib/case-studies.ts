@@ -144,9 +144,9 @@ export const caseStudies: CaseStudy[] = [
       "Early numbers from the beta, in buildings that are already wired.",
     ],
     items: [
-      { label: "[12]", text: "self-activations so far" },
-      { label: "[8 min]", text: "average time to activate" },
-      { label: "[$2,400]", text: "in technician visits avoided" },
+      { label: "12", text: "self-activations so far" },
+      { label: "8 min", text: "average time to activate" },
+      { label: "$2,400", text: "in technician visits avoided" },
     ],
   },
     next: {
@@ -239,8 +239,8 @@ export const caseStudies: CaseStudy[] = [
   results: {
     title: "What changed.",
     items: [
-      { label: "[35]", text: "apartments set up" },
-      { label: "[40]", text: "QR labels printed" },
+      { label: "35", text: "apartments set up" },
+      { label: "40", text: "QR labels printed" },
       { label: "0", text: "spreadsheets to keep in sync" },
     ],
   },
